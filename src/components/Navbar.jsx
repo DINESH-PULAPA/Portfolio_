@@ -41,8 +41,7 @@ const Navbar = () => {
             className={`fixed top-0 left-0 right-0 z-50 flex justify-center transition-all duration-300 ${isScrolled ? 'py-4' : 'py-6'}`}
         >
             <div
-                className={`
-                    flex justify-between items-center w-[95%] max-w-7xl px-6 py-3 rounded-full transition-all duration-300
+                className={`relative flex justify-between items-center w-[95%] max-w-7xl px-6 py-3 rounded-full transition-all duration-300
                     ${isScrolled ? 'glass shadow-lg shadow-primary-900/10' : 'bg-transparent'}
                 `}
             >
@@ -79,7 +78,8 @@ const Navbar = () => {
 
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden text-slate-200 hover:text-white transition-colors focus:outline-none"
+                    className="md:hidden text-slate-200 hover:text-white transition-colors focus:outline-none p-2 rounded-full bg-slate-800/60"
+                    aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 >
                     {isMobileMenuOpen ? <HiX size={28} /> : <HiMenuAlt3 size={28} />}
@@ -89,25 +89,35 @@ const Navbar = () => {
             {/* Mobile Menu Overlay */}
             <AnimatePresence>
                 {isMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="absolute top-24 left-4 right-4 bg-slate-900/95 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden md:hidden shadow-2xl z-50 pointer-events-auto"
-                    >
-                        <div className="flex flex-col p-6 space-y-4">
-                            {navLinks.map((link) => (
-                                <a
-                                    key={link.name}
-                                    href={link.href}
-                                    className="text-lg font-medium text-slate-300 hover:text-primary-400 transition-colors"
-                                    onClick={(e) => handleNavClick(e, link.href)}
-                                >
-                                    {link.name}
-                                </a>
-                            ))}
-                        </div>
-                    </motion.div>
+                    <>
+                        {/* Backdrop for mobile menu */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 0.6 }}
+                            exit={{ opacity: 0 }}
+                            className="fixed inset-0 bg-black/60 md:hidden z-40"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            className="absolute top-16 left-0 right-0 mx-auto w-[95vw] max-w-sm bg-slate-900/95 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden md:hidden shadow-2xl z-50 pointer-events-auto"
+                        >
+                            <div className="flex flex-col p-6 space-y-4">
+                                {navLinks.map((link) => (
+                                    <a
+                                        key={link.name}
+                                        href={link.href}
+                                        className="text-lg font-medium text-slate-300 hover:text-primary-400 transition-colors"
+                                        onClick={(e) => handleNavClick(e, link.href)}
+                                    >
+                                        {link.name}
+                                    </a>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </>
                 )}
             </AnimatePresence>
         </motion.nav>
