@@ -1,9 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
-const CodeTerminal = () => {
-    const [text, setText] = useState('');
-    const fullText = `const developer = {
+const fullText = `const developer = {
   name: "Dinesh",
   role: "Full Stack Dev",
   skills: [
@@ -16,6 +14,9 @@ const CodeTerminal = () => {
     return this.hardWorker && this.quickLearner;
   }
 };`;
+
+const CodeTerminal = () => {
+    const [text, setText] = useState('');
 
     useEffect(() => {
         let currentIndex = 0;
@@ -50,7 +51,7 @@ const CodeTerminal = () => {
                                         .replace(/const|var|let|function|return|this/g, '<span class="text-purple-400">$&</span>')
                                         .replace(/true|false/g, '<span class="text-orange-400">$&</span>')
                                         .replace(/"[^"]*"/g, '<span class="text-green-400">$&</span>')
-                                        .replace(/[\[\]{}().,:]/g, '<span class="text-slate-400">$&</span>')
+                                        .replace(/[[]{}().,:]/g, '<span class="text-slate-400">$&</span>')
                                         .replace(/name|role|skills|hardWorker|quickLearner|hireable/g, '<span class="text-blue-400">$&</span>')
                                 }} />
                             </div>
@@ -109,7 +110,7 @@ const About = () => {
                             Passionate Developer & <span className="text-primary-400">UI/UX Enthusiast</span>
                         </h3>
                         <p className="text-slate-400 mb-6 leading-relaxed">
-                            I'm a passionate developer and designer with a love for creating beautiful,
+                            I&apos;m a passionate developer and designer with a love for creating beautiful,
                             functional, and user-friendly digital experiences. With expertise in modern
                             web technologies, I bring ideas to life through clean code and stunning design.
                         </p>

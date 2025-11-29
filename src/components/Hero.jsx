@@ -31,7 +31,7 @@ const Hero = () => {
                     transition={{ duration: 0.5, delay: 0.1 }}
                     className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight"
                 >
-                    Hi, I'm <span className="text-gradient">Dinesh</span> <br />
+                    Hi, I&apos;m <span className="text-gradient">Dinesh</span> <br />
                     Building Digital Experiences
                 </motion.h1>
 
@@ -41,7 +41,7 @@ const Hero = () => {
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed"
                 >
-                    I'm a creative developer specializing in building exceptional digital experiences.
+                    I&apos;m a creative developer specializing in building exceptional digital experiences.
                     Currently focused on creating accessible, human-centered products.
                 </motion.p>
 

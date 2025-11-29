@@ -49,7 +49,7 @@ const Contact = () => {
                         Get In <span className="text-gradient">Touch</span>
                     </h2>
                     <p className="text-slate-400 max-w-2xl mx-auto">
-                        Have a project in mind or just want to say hi? I'd love to hear from you.
+                        Have a project in mind or just want to say hi? I&apos;d love to hear from you.
                     </p>
                 </motion.div>
 
@@ -129,10 +129,10 @@ const Contact = () => {
                         className="flex flex-col justify-center space-y-8"
                     >
                         <div>
-                            <h3 className="text-2xl font-bold text-white mb-4">Let's Connect</h3>
+                            <h3 className="text-2xl font-bold text-white mb-4">Let&apos;s Connect</h3>
                             <p className="text-slate-400 leading-relaxed mb-8">
-                                I'm currently available for freelance work and open to new opportunities.
-                                Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                                I&apos;m currently available for freelance work and open to new opportunities.
+                                Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
                             </p>
                         </div>
 
